@@ -165,11 +165,20 @@ export class SpnidTrigger implements INodeType {
 				options: ORDER_EVENT_OPTIONS,
 			},
 			{
-				displayName: 'Include Order',
-				name: 'includeOrder',
-				type: 'boolean',
-				default: true,
-				description: 'Whether to fetch the full order and add it to the output',
+				displayName: 'Options',
+				name: 'options',
+				type: 'collection',
+				placeholder: 'Add option',
+				default: {},
+				options: [
+					{
+						displayName: 'Include Order',
+						name: 'includeOrder',
+						type: 'boolean',
+						default: true,
+						description: 'Whether to fetch the full order and add it to the output',
+					},
+				],
 			},
 		],
 	};
@@ -333,7 +342,13 @@ export class SpnidTrigger implements INodeType {
 			data,
 		};
 
-		const includeOrder = this.getNodeParameter('includeOrder', true) as boolean;
+		// Up to 0.1.1 Include Order was a top-level field: a workflow saved
+		// then keeps its choice until it is set under Options.
+		const options = this.getNodeParameter('options', {}) as IDataObject;
+		const includeOrder =
+			typeof options.includeOrder === 'boolean'
+				? options.includeOrder
+				: this.getNodeParameter('includeOrder', true) !== false;
 		if (includeOrder && data.object === 'order' && typeof data.id === 'string') {
 			const orderPath = `/v1/orders/${pathSegment(this.getNode(), data.id)}`;
 			let response: SpnidResponse | undefined;

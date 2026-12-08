@@ -76,7 +76,7 @@ When you activate the workflow, the node creates a webhook endpoint on Spnid for
 
 Every notification is signed (Standard Webhooks). The node checks the signature on the raw body and refuses notifications older than 5 minutes; a notification with a wrong signature gets `401` and does not start the workflow.
 
-The notification itself is small: the event type, its time and the order ID, number, status and payment status. With **Include Order** on (the default), the node also reads the full order and adds it to the output as `order`.
+The notification itself is small: the event type, its time and the order ID, number, status and payment status. The node also reads the full order and adds it to the output as `order`; to turn this off, add the **Include Order** option under **Options** and switch it off.
 
 Spnid sends webhooks only to public `https` addresses on port 443. If your n8n runs on `localhost` or behind a private address, set `N8N_WEBHOOK_URL` to a public `https` address first.
 

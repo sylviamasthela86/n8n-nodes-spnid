@@ -723,12 +723,47 @@ test('trigger webhook: a signed notification starts the workflow with the full o
 	});
 });
 
-test('trigger webhook: Include Order off makes no API call', async () => {
+test('trigger webhook: the old top-level Include Order off still makes no API call', async () => {
 	const http = fakeHttp([]);
 	const { context } = webhookContext(signedDelivery(orderPaid), http, { includeOrder: false });
 	const result = await new SpnidTrigger().webhook.call(context);
 	assert.equal(http.requests.length, 0);
 	assert.equal(result.workflowData[0][0].json.order, undefined);
+});
+
+test('trigger webhook: Include Order off under Options makes no API call', async () => {
+	const http = fakeHttp([]);
+	const { context } = webhookContext(signedDelivery(orderPaid), http, {
+		options: { includeOrder: false },
+	});
+	const result = await new SpnidTrigger().webhook.call(context);
+	assert.equal(http.requests.length, 0);
+	assert.equal(result.workflowData[0][0].json.order, undefined);
+});
+
+test('trigger webhook: Options wins over the old top-level Include Order', async () => {
+	const http = fakeHttp([{ body: { id: 'ord_0123456789abcdefghjkmnpq' } }]);
+	const { context } = webhookContext(signedDelivery(orderPaid), http, {
+		includeOrder: false,
+		options: { includeOrder: true },
+	});
+	const result = await new SpnidTrigger().webhook.call(context);
+	assert.equal(http.requests.length, 1);
+	assert.deepEqual(result.workflowData[0][0].json.order, { id: 'ord_0123456789abcdefghjkmnpq' });
+});
+
+test('trigger form: Include Order is an option, not a top-level field', () => {
+	const properties = new SpnidTrigger().description.properties;
+	assert.deepEqual(
+		properties.map((property) => property.name),
+		['events', 'options'],
+	);
+	const options = properties[1];
+	assert.equal(options.type, 'collection');
+	assert.deepEqual(
+		options.options.map((option) => [option.name, option.default]),
+		[['includeOrder', true]],
+	);
 });
 
 test('trigger webhook: a wrong signature gets 401 and no data', async () => {

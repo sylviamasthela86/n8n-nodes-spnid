@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-spnid",
-	"version": "0.1.2",
+	"version": "0.1.3",
 	"description": "n8n nodes for the Spnid marketplace API: listings, orders, categories and signed order webhooks",
 	"license": "MIT",
 	"homepage": "https://spnid.com/developers/guides",

@@ -72,7 +72,7 @@ export class Spnid implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'Spnid',
 		name: 'spnid',
-		icon: 'file:../../icons/spnid.svg',
+		icon: { light: 'file:../../icons/spnid.svg', dark: 'file:../../icons/spnid.dark.svg' },
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',

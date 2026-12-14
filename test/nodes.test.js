@@ -1323,7 +1323,11 @@ test('credential test: GET /v1/me, and a 401 shows the approved message', () => 
 });
 
 test('icons: the nodes and the credential use the Spnid logo', () => {
-	assert.equal(new SpnidApi().icon, 'file:../icons/spnid.svg');
-	assert.equal(new Spnid().description.icon, 'file:../../icons/spnid.svg');
-	assert.equal(new SpnidTrigger().description.icon, 'file:../../icons/spnid.svg');
+	const nodeIcon = { light: 'file:../../icons/spnid.svg', dark: 'file:../../icons/spnid.dark.svg' };
+	assert.deepEqual(new SpnidApi().icon, {
+		light: 'file:../icons/spnid.svg',
+		dark: 'file:../icons/spnid.dark.svg',
+	});
+	assert.deepEqual(new Spnid().description.icon, nodeIcon);
+	assert.deepEqual(new SpnidTrigger().description.icon, nodeIcon);
 });

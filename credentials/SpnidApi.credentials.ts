@@ -11,7 +11,7 @@ export class SpnidApi implements ICredentialType {
 
 	displayName = 'Spnid API';
 
-	icon: Icon = 'file:../icons/spnid.svg';
+	icon: Icon = { light: 'file:../icons/spnid.svg', dark: 'file:../icons/spnid.dark.svg' };
 
 	documentationUrl = 'https://spnid.com/developers/guides';
 

@@ -131,7 +131,7 @@ export class SpnidTrigger implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'Spnid Trigger',
 		name: 'spnidTrigger',
-		icon: 'file:../../icons/spnid.svg',
+		icon: { light: 'file:../../icons/spnid.svg', dark: 'file:../../icons/spnid.dark.svg' },
 		group: ['trigger'],
 		version: 1,
 		subtitle: '={{$parameter["events"].join(", ")}}',
